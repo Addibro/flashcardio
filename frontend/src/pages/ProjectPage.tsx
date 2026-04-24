@@ -30,13 +30,12 @@ export default function ProjectPage() {
 
       <div className="create-form">
         <input
-          disabled={!name}
           placeholder="New module name..."
           value={name}
           onChange={e => setName(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && create()}
         />
-        <button onClick={create}>Add Module</button>
+        <button onClick={create} disabled={!name.trim()}>Add Module</button>
       </div>
 
       {modules.length === 0 ? (

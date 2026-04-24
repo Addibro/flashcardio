@@ -30,12 +30,11 @@ export default function App() {
       <div className="create-form">
         <input
           placeholder="New project name..."
-          disabled={!name}
           value={name}
           onChange={e => setName(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && create()}
         />
-        <button onClick={create}>Create</button>
+        <button onClick={create} disabled={!name.trim()}>Create</button>
       </div>
       {loading ? <p>Loading...</p> : projects.length === 0 ? (
         <p className="empty">No projects yet. Create one above!</p>
